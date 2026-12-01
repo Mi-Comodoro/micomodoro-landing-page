@@ -2,7 +2,7 @@ name: Deploy Astro Landing (Pagina Principal)
 
 on:
   push:
-    branches: [ develop ]
+    branches: [develop]
 
 # El despliegue solo necesita leer el código
 permissions:

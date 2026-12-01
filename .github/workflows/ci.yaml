@@ -29,6 +29,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Revisar formato
+        run: npm run format:check
+
       - name: Revisar tipos
         run: npm run check
 
