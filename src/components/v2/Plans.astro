@@ -8,7 +8,11 @@ const plans: { name: string; blurb: string; featured?: boolean; features: Featur
   {
     name: 'Gratis',
     blurb: 'Para empezar a ordenar tu mes.',
-    features: [{ text: 'Ahorro primero y metas' }, { text: '1 presupuesto por mes' }, { text: 'Categorías predefinidas' }],
+    features: [
+      { text: 'Ahorro primero y metas' },
+      { text: '1 presupuesto por mes' },
+      { text: 'Categorías predefinidas' },
+    ],
   },
   {
     name: 'Plus',
@@ -52,22 +56,22 @@ const plans: { name: string; blurb: string; featured?: boolean; features: Featur
               <p class="s muted">{p.blurb}</p>
             </header>
             <ul>
-              {
-                p.features.map((f) => (
-                  <li>
-                    <Check />
-                    <span>
-                      {f.text}
-                      {f.soon && <em class="soon-tag">próximamente</em>}
-                    </span>
-                  </li>
-                ))
-              }
+              {p.features.map((f) => (
+                <li>
+                  <Check />
+                  <span>
+                    {f.text}
+                    {f.soon && <em class="soon-tag">próximamente</em>}
+                  </span>
+                </li>
+              ))}
             </ul>
           </article>
         ))
       }
     </div>
-    <p class="plans-note">Los límites de cada plan se definen cuando termine la beta. Hoy todo es gratis y aún no cobramos nada.</p>
+    <p class="plans-note">
+      Los límites de cada plan se definen cuando termine la beta. Hoy todo es gratis y aún no cobramos nada.
+    </p>
   </div>
 </section>

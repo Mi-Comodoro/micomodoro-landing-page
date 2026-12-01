@@ -5,7 +5,11 @@ import Check from './Check.astro';
 const tabs = [
   {
     id: 'p1',
-    old: ['Ahorras lo que sobra a fin de mes.', 'Cumplir depende de tu memoria y tu constancia.', 'Nada te frena si gastas lo que pensabas ahorrar.'],
+    old: [
+      'Ahorras lo que sobra a fin de mes.',
+      'Cumplir depende de tu memoria y tu constancia.',
+      'Nada te frena si gastas lo que pensabas ahorrar.',
+    ],
     now: [
       'Repartes tu plan de ahorro en metas antes de empezar.',
       'Hasta que no esté repartido el 100%, el presupuesto no se activa.',
@@ -14,7 +18,11 @@ const tabs = [
   },
   {
     id: 'p2',
-    old: ['Armas las fórmulas del saldo y de cada total.', 'Las gráficas las construyes tú, una por una.', 'Interpretar si vas bien depende de tu criterio.'],
+    old: [
+      'Armas las fórmulas del saldo y de cada total.',
+      'Las gráficas las construyes tú, una por una.',
+      'Interpretar si vas bien depende de tu criterio.',
+    ],
     now: [
       'Saldo disponible automático, siempre al día.',
       'Un score de 0 a 100 con cuatro pilares: flujo de caja, ahorro, gastos y deudas.',
@@ -23,7 +31,11 @@ const tabs = [
   },
   {
     id: 'p3',
-    old: ['Una columna de avance por meta.', 'El interés y la fecha de llegada los calculas a mano.', 'Si te atrasas, lo notas tarde.'],
+    old: [
+      'Una columna de avance por meta.',
+      'El interés y la fecha de llegada los calculas a mano.',
+      'Si te atrasas, lo notas tarde.',
+    ],
     now: [
       'Cada meta muestra lo aportado, los intereses y lo que falta.',
       'Proyecta cuándo llegarías con tu ritmo y el interés de tu cuenta.',
@@ -32,7 +44,11 @@ const tabs = [
   },
   {
     id: 'p4',
-    old: ['Un archivo compartido que alguien termina rompiendo.', 'Cada quien lleva su parte aparte.', 'Cobrar y recordar pagos es cosa de chats.'],
+    old: [
+      'Un archivo compartido que alguien termina rompiendo.',
+      'Cada quien lleva su parte aparte.',
+      'Cobrar y recordar pagos es cosa de chats.',
+    ],
     now: [
       'Grupos con organizador, co-organizador, miembros y observadores.',
       'Aportes y gastos del grupo, cada uno marcado como pagado o pendiente.',
@@ -49,8 +65,8 @@ const labels = ['Ahorrar primero', 'Saber cómo vas', 'Llegar a tus metas', 'Com
       <p class="eyebrow">Más que un presupuesto</p>
       <h2>Una hoja guarda números. Mi Comodoro te ayuda a <span class="hl">cumplir tu plan.</span></h2>
       <p class="lead">
-        Excel, un cuaderno o Notion sirven para anotar, y a muchas personas les funciona. Esto es lo que cambia cuando tu herramienta trabaja
-        contigo.
+        Excel, un cuaderno o Notion sirven para anotar, y a muchas personas les funciona. Esto es lo que cambia cuando
+        tu herramienta trabaja contigo.
       </p>
     </div>
 
@@ -69,62 +85,132 @@ const labels = ['Ahorrar primero', 'Saber cómo vas', 'Llegar a tus metas', 'Com
             <div class="tp" id={t.id}>
               <div class="tp-old">
                 <h3>En una hoja o cuaderno</h3>
-                <ul>{t.old.map((x) => <li>{x}</li>)}</ul>
+                <ul>
+                  {t.old.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
               </div>
               <div class="tp-new">
                 <h3>En Mi Comodoro</h3>
                 <ul>
-                  {
-                    t.now.map((x) => (
-                      <li>
-                        <Check />
-                        <span>{x}</span>
-                      </li>
-                    ))
-                  }
+                  {t.now.map((x) => (
+                    <li>
+                      <Check />
+                      <span>{x}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 {t.id === 'p1' && (
-                  <div class="moment" role="img" aria-label="Ejemplo ilustrativo: para activar el presupuesto falta repartir el 100% del plan">
+                  <div
+                    class="moment"
+                    role="img"
+                    aria-label="Ejemplo ilustrativo: para activar el presupuesto falta repartir el 100% del plan"
+                  >
                     <span class="mt">Para activar tu presupuesto</span>
-                    <div class="m-row"><span class="m-ok">Una cuenta de ahorro</span></div>
-                    <div class="m-row"><span class="m-ok">Tres metas creadas</span></div>
-                    <div class="m-row"><span class="m-wait">Plan repartido</span><b>80% de 100%</b></div>
-                    <div class="m-bar"><i style="width:80%"></i></div>
+                    <div class="m-row">
+                      <span class="m-ok">Una cuenta de ahorro</span>
+                    </div>
+                    <div class="m-row">
+                      <span class="m-ok">Tres metas creadas</span>
+                    </div>
+                    <div class="m-row">
+                      <span class="m-wait">Plan repartido</span>
+                      <b>80% de 100%</b>
+                    </div>
+                    <div class="m-bar">
+                      <i style="width:80%" />
+                    </div>
                     <span class="m-btn">Activar presupuesto</span>
                     <small>Ejemplo ilustrativo del requisito de activación.</small>
                   </div>
                 )}
 
                 {t.id === 'p2' && (
-                  <div class="moment" role="img" aria-label="Ejemplo ilustrativo: score de salud financiera de 75 sobre 100 con cuatro pilares">
-                    <div class="m-score"><b>75</b><span>de 100 · Salud financiera</span></div>
-                    <div class="m-row"><span>Flujo de caja</span></div><div class="m-bar"><i style="width:82%"></i></div>
-                    <div class="m-row"><span>Ahorro</span></div><div class="m-bar"><i style="width:70%"></i></div>
-                    <div class="m-row"><span>Gastos</span></div><div class="m-bar"><i style="width:76%"></i></div>
-                    <div class="m-row"><span>Deudas</span></div><div class="m-bar"><i style="width:68%"></i></div>
+                  <div
+                    class="moment"
+                    role="img"
+                    aria-label="Ejemplo ilustrativo: score de salud financiera de 75 sobre 100 con cuatro pilares"
+                  >
+                    <div class="m-score">
+                      <b>75</b>
+                      <span>de 100 · Salud financiera</span>
+                    </div>
+                    <div class="m-row">
+                      <span>Flujo de caja</span>
+                    </div>
+                    <div class="m-bar">
+                      <i style="width:82%" />
+                    </div>
+                    <div class="m-row">
+                      <span>Ahorro</span>
+                    </div>
+                    <div class="m-bar">
+                      <i style="width:70%" />
+                    </div>
+                    <div class="m-row">
+                      <span>Gastos</span>
+                    </div>
+                    <div class="m-bar">
+                      <i style="width:76%" />
+                    </div>
+                    <div class="m-row">
+                      <span>Deudas</span>
+                    </div>
+                    <div class="m-bar">
+                      <i style="width:68%" />
+                    </div>
                     <small>Ejemplo ilustrativo.</small>
                   </div>
                 )}
 
                 {t.id === 'p3' && (
-                  <div class="moment" role="img" aria-label="Ejemplo ilustrativo: detalle de una meta con total aportado, intereses y por alcanzar">
+                  <div
+                    class="moment"
+                    role="img"
+                    aria-label="Ejemplo ilustrativo: detalle de una meta con total aportado, intereses y por alcanzar"
+                  >
                     <span class="mt">Cuota inicial de la casa</span>
                     <div class="m-grid3">
-                      <div><span>Total aportado</span><b>$18.000.000</b></div>
-                      <div class="gold"><span>Intereses</span><b>$420.000</b></div>
-                      <div><span>Por alcanzar</span><b>$41.580.000</b></div>
+                      <div>
+                        <span>Total aportado</span>
+                        <b>$18.000.000</b>
+                      </div>
+                      <div class="gold">
+                        <span>Intereses</span>
+                        <b>$420.000</b>
+                      </div>
+                      <div>
+                        <span>Por alcanzar</span>
+                        <b>$41.580.000</b>
+                      </div>
                     </div>
                     <small>Ejemplo ilustrativo.</small>
                   </div>
                 )}
 
                 {t.id === 'p4' && (
-                  <div class="moment" role="img" aria-label="Ejemplo ilustrativo: grupo de viaje con roles y gastos pagados o pendientes">
+                  <div
+                    class="moment"
+                    role="img"
+                    aria-label="Ejemplo ilustrativo: grupo de viaje con roles y gastos pagados o pendientes"
+                  >
                     <span class="mt">Viaje a Cartagena</span>
-                    <div class="m-chips"><span>Organizador</span><span>Co-organizador</span><span>Miembro</span><span>Observador</span></div>
-                    <div class="m-row"><span>Hospedaje</span><span class="m-pay paid">Pagado</span></div>
-                    <div class="m-row"><span>Transporte</span><span class="m-pay pend">Pendiente</span></div>
+                    <div class="m-chips">
+                      <span>Organizador</span>
+                      <span>Co-organizador</span>
+                      <span>Miembro</span>
+                      <span>Observador</span>
+                    </div>
+                    <div class="m-row">
+                      <span>Hospedaje</span>
+                      <span class="m-pay paid">Pagado</span>
+                    </div>
+                    <div class="m-row">
+                      <span>Transporte</span>
+                      <span class="m-pay pend">Pendiente</span>
+                    </div>
                     <small>Ejemplo ilustrativo.</small>
                   </div>
                 )}

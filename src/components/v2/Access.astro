@@ -17,7 +17,14 @@ const policyVersion = import.meta.env.PUBLIC_POLICY_VERSION ?? 'pendiente';
       <form id="form" novalidate data-endpoint={endpoint} data-policy-version={policyVersion}>
         <div class="field">
           <label for="email">Correo electrónico</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="tucorreo@ejemplo.com"
+            required
+          />
         </div>
         {/* Campo trampa: invisible para las personas; un bot lo llena y el servidor descarta la solicitud */}
         <div aria-hidden="true" style="position:absolute; left:-9999px">
