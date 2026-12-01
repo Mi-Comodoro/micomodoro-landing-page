@@ -4,3 +4,6 @@ node_modules/
 package-lock.json
 # Escrito en líneas compactas a propósito: formatearlo lo multiplica
 src/styles/landing.css
+# La documentación y la configuración del editor se mantienen a mano
+*.md
+.vscode/
