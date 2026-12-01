@@ -5,8 +5,8 @@ Landing de Mi Comodoro: Astro estático, sin frameworks de UI en el cliente. La 
 ## Comandos
 
 - Node `>=26.13 <27` (`.nvmrc`, igual que dashboard y server). Solo npm (hay `package-lock.json`).
-- `npm ci` · `npm run dev` (puerto 3001) · `npm run check` (tipos) · `npm run build` (salida en `dist/`) · `npm run preview`
-- No hay pruebas ni lint. El CI de cada PR corre `check` y `build`.
+- `npm ci` · `npm run dev` (puerto 3001) · `npm run check` (tipos) · `npm run format` / `format:check` (Prettier) · `npm run build` (salida en `dist/`) · `npm run preview`
+- No hay pruebas ni lint. El CI de cada PR corre `format:check`, `check` y `build`.
 
 ## Entorno
 
