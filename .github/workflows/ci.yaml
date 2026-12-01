@@ -1,0 +1,36 @@
+name: CI
+
+# Un push a develop publica el sitio: este flujo comprueba el PR antes de fusionarlo.
+on:
+  pull_request:
+    branches: [develop, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    # Repo público: los PR nunca se ejecutan en el runner propio del servidor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Revisar tipos
+        run: npm run check
+
+      - name: Compilar
+        run: npm run build
