@@ -23,9 +23,10 @@ Abre `http://localhost:3001`.
 |---|---|
 | `npm run dev` | Servidor de desarrollo (puerto 3001) |
 | `npm run build` | Genera el sitio estático en `dist/` |
+| `npm run check` | Revisa los tipos |
 | `npm run preview` | Sirve `dist/` localmente |
 
-No hay tests ni lint.
+No hay pruebas ni lint; el CI de cada PR corre `npm run check` y `npm run build`.
 
 ## Variables de entorno
 
