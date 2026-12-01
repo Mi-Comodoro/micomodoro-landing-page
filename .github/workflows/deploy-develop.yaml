@@ -19,7 +19,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '26'
-          cache: 'npm'
+          # Sin cache de Actions: en el runner propio se colgaba hasta 10 minutos y npm ya guarda la suya
+          package-manager-cache: false
 
       - name: Instalar Dependencias
         run: npm ci
