@@ -26,6 +26,10 @@ jobs:
         run: npm ci
 
       - name: Compilar Proyecto Astro
+        # PUBLIC_ACCESS_URL es público (se incrusta en el HTML): endpoint de solicitudes de acceso a la beta de la API
+        # de app-dev. Cuando exista un entorno productivo, cambiarlo aquí.
+        env:
+          PUBLIC_ACCESS_URL: https://api-dev.micomodoro.com/api/v1/beta-access/requests
         run: npm run build # Esto genera la carpeta 'dist' con HTML puro
 
       - name: Crear carpeta destino en la intranet
